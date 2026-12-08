@@ -11,6 +11,22 @@
                     <field name="d1_saw_capacity"/>
                     <field name="d1_saw_time"/>
                     <field name="d1_raw_product_id"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Framecalculator staat op het Transport-tabblad (uit d1_shipping_cost)
+         in plaats van op Voorraad: dat tabblad is verborgen voor diensten en
+         de klant gebruikt de framecalculator ook op dienst-producten. -->
+    <record id="d1_product_template_view_form_framecalculator" model="ir.ui.view">
+        <field name="name">product.template.form.d1.framecalculator</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="d1_shipping_cost.d1_product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='d1_transport']//group[@name='d1_order_line_calculation']"
+                   position="after">
+                <group string="Frame Calculator" name="d1_framecalculator_group">
                     <field name="d1_framecalculator"/>
                 </group>
             </xpath>
