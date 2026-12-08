@@ -1,7 +1,7 @@
 {
     "name": "MRP Sawing",
     "summary": "Sawing quantities, lengths, frames and production time on sales, manufacturing and stock (replaces Studio customizations)",
-    "version": "19.0.1.0.6",
+    "version": "19.0.1.0.7",
     "category": "Manufacturing",
     "author": "dooIT B.V.",
     "website": "https://dooit.nl",
@@ -18,10 +18,14 @@
     "installable": True,
     "application": False,
     "description": """
-        MRP Sawing 19.0.1.0.5
+        MRP Sawing 19.0.1.0.7
         =====================
         Cluster C6 van de Studio-conversie (zie docs/studio_conversie_plan.md).
 
+        * v1.0.7: veld 'Framecalculator' verplaatst van het tabblad Voorraad
+          naar het tabblad Transport, zodat het ook op diensten zichtbaar is;
+          post_init_hook slaat de automation-opschoning over als
+          base_automation niet geinstalleerd is (verse database)
         * v1.0.6: view-strip zoekt nu over alle Studio-views heen (regelvelden staan
           embedded in sale.order-/stock.picking-views); herstelmigratie
           draait de opschoning opnieuw
