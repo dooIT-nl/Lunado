@@ -19,7 +19,7 @@
                         </group>
                     </group>
                     <group>
-                        <group string="Order Line Calculation">
+                        <group string="Order Line Calculation" name="d1_order_line_calculation">
                             <field name="d1_use_qty"/>
                             <field name="d1_use_length"/>
                         </group>
