@@ -1,7 +1,7 @@
 {
     "name": "Product & Partner Master Data",
     "summary": "Master data fields from Studio (ABC code, availability, cost calc, packing slip URL) and final Studio cleanup",
-    "version": "19.0.1.0.8",
+    "version": "20.0.1.0.8",
     "category": "Sales",
     "author": "dooIT B.V.",
     "website": "https://dooit.nl",
@@ -28,11 +28,15 @@
     "installable": True,
     "application": False,
     "description": """
-        Product & Partner Master Data 19.0.1.0.8
+        Product & Partner Master Data 20.0.1.0.8
         ========================================
         Cluster C7 (sluitstuk) van de Studio-conversie
         (zie docs/studio_conversie_plan.md).
 
+        * 20.0: converted to Odoo 20 — hook uses
+          transaction.invalidate_ormcache() instead of registry.clear_cache();
+          d1_package_count still counts product.template.uom_ids (Odoo 20
+          adds variant-specific packagings on top); no functional changes
         * v1.0.8: post_init_hook slaat de automation-opschoning over als
           base_automation niet geinstalleerd is (fix: build faalde op een
           verse database zonder Studio)

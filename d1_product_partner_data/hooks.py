@@ -257,7 +257,7 @@ def _remove_stale_studio_field_rows(env):
                     MODULE, child, field_name, exc)
     if removed:
         env["ir.model.fields"].invalidate_model()
-        env.registry.clear_cache()
+        env.transaction.invalidate_ormcache()
         _logger.info("%s: removed %s stale x_studio field row(s): %s",
                      MODULE, len(removed), ", ".join(removed))
 
