@@ -24,9 +24,9 @@ class SaleOrder(models.Model):
         self.ensure_one()
         # sudo: systeemparameters zijn niet leesbaar voor gewone gebruikers;
         # read-only configuratie voor het opbouwen van de URL.
-        get_param = self.env["ir.config_parameter"].sudo().get_param
-        base_url = (get_param("d1_framecalculator.url") or "").strip()
-        api_key = (get_param("d1_framecalculator.api_key") or "").strip()
+        get_str = self.env["ir.config_parameter"].sudo().get_str
+        base_url = (get_str("d1_framecalculator.url") or "").strip()
+        api_key = (get_str("d1_framecalculator.api_key") or "").strip()
         if not base_url or not api_key:
             raise UserError(
                 _(
