@@ -110,9 +110,9 @@ class SaleOrder(models.Model):
             return
         # sudo: systeemparameter is niet leesbaar voor gewone gebruikers;
         # read-only diagnosevlag.
-        if self.env["ir.config_parameter"].sudo().get_param(
+        if not self.env["ir.config_parameter"].sudo().get_bool(
             "d1_sale_commitment_date.explain"
-        ) != "1":
+        ):
             return
         body = Markup(
             "<b>Leverdatum-berekening</b> (tijdelijke diagnose)<br/>%s"
@@ -146,20 +146,13 @@ class SaleOrder(models.Model):
         if not cutoff:
             # sudo: system parameters are not readable for regular users;
             # this is a harmless read-only configuration value.
-            param = (
+            # Odoo 20: get_float logt zelf een warning bij een ongeldige
+            # waarde en valt dan terug op de default.
+            cutoff = (
                 self.env["ir.config_parameter"]
                 .sudo()
-                .get_param(DEFAULT_CUTOFF_PARAM, "0")
+                .get_float(DEFAULT_CUTOFF_PARAM, 0.0)
             )
-            try:
-                cutoff = float(param)
-            except ValueError:
-                _logger.warning(
-                    "Invalid value %r for %s, using 0.0",
-                    param,
-                    DEFAULT_CUTOFF_PARAM,
-                )
-                cutoff = 0.0
         return cutoff
 
     def _d1_round_to_working_day(self, dt):

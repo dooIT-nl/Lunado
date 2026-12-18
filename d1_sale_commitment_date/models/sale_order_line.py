@@ -82,7 +82,7 @@ class SaleOrderLine(models.Model):
         for bom_line in bom.bom_line_ids:
             if bom_line._skip_bom_line(product):
                 continue
-            comp_qty = bom_line.product_uom_id._compute_quantity(
+            comp_qty = bom_line.uom_id._compute_quantity(
                 bom_line.product_qty, bom_line.product_id.uom_id
             )
             components.append((bom_line.product_id, comp_qty * qty))
