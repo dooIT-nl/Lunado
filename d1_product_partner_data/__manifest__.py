@@ -1,7 +1,7 @@
 {
     "name": "Product & Partner Master Data",
     "summary": "Master data fields from Studio (ABC code, availability, cost calc, packing slip URL) and final Studio cleanup",
-    "version": "19.0.1.0.7",
+    "version": "19.0.1.0.8",
     "category": "Sales",
     "author": "dooIT B.V.",
     "website": "https://dooit.nl",
@@ -28,11 +28,14 @@
     "installable": True,
     "application": False,
     "description": """
-        Product & Partner Master Data 19.0.1.0.0
+        Product & Partner Master Data 19.0.1.0.8
         ========================================
         Cluster C7 (sluitstuk) van de Studio-conversie
         (zie docs/studio_conversie_plan.md).
 
+        * v1.0.8: post_init_hook slaat de automation-opschoning over als
+          base_automation niet geinstalleerd is (fix: build faalde op een
+          verse database zonder Studio)
         * v1.0.7: definitieve fix Handling-modelverwijdering — modellen
           worden in een unlink met de uninstall-vlag verwijderd (Odoo's
           eigen cascade voor afhankelijke velden/delegaties, zoals bij het

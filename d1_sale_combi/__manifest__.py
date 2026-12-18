@@ -1,7 +1,7 @@
 {
     "name": "Sale Combi Orders",
     "summary": "Combi orders across warehouses: route order lines via the configurable combi route of the order warehouse (replaces Studio automations)",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.0.2",
     "category": "Sales",
     "author": "dooIT B.V.",
     "website": "https://dooit.nl",
@@ -16,10 +16,13 @@
     "installable": True,
     "application": False,
     "description": """
-        Sale Combi Orders 19.0.1.0.0
+        Sale Combi Orders 19.0.1.0.2
         ============================
         Cluster C5 van de Studio-conversie (zie docs/studio_conversie_plan.md).
 
+        * v1.0.2: post_init_hook slaat de automation-opschoning over als
+          base_automation niet geinstalleerd is (fix: build faalde op een
+          verse database zonder Studio)
         * v1.0.1: optionele productlijst-kolom Standaard magazijn (view-pariteit)
         * v1.0: initiele versie — vervangt de Studio-automations
           'Verkooporder: Combi order' en 'Verkooporderregel: Combi order'.
