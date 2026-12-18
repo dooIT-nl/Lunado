@@ -76,6 +76,27 @@
 
 ---
 
+## 4b. Odoo 20 (dev-20, 18 dec 2026)
+
+De modules zijn geconverteerd naar Odoo 20 (branch `dev-20`). Afwijkingen
+t.o.v. de besluiten hierboven, afgedwongen door Odoo 20:
+
+* **KvK-nummer:** `company_registry` bestaat niet meer; `x_studio_coc` gaat
+  naar `additional_identifiers['NL_KVK']` (geldig KvK-nummer) of `['OTHER']`.
+* **Incoterm leverancier (C3):** standaardfunctie in Odoo 20
+  (`purchase_incoterm_id`); `d1_incoterm_id` is vervallen (migratie
+  20.0.1.1.0). Een lege leveranciers-incoterm wist de order-incoterm niet
+  meer en de Dropship-uitsluiting geldt niet voor de incoterm.
+* **Prijslijsten:** Odoo 20 kent alleen een prijslijst toe aan klanten als de
+  functie *Prijslijsten* aanstaat (vereiste voor `d1_pricelist_api`).
+* **Productie-route:** Odoo 20 dwingt bij het koppelen van routes aan
+  producten het domein `product_selectable` af; controleer na de upgrade dat
+  de route *Manufacture* product-selecteerbaar is (anders werkt de
+  zaagcontrole van `d1_mrp_sawing` niet meer bij nieuwe koppelingen).
+* `d1_fix_studio_fields` blijft als lege shell in de repo totdat hij op
+  productie is gedeïnstalleerd (direct na de upgrade, vóór de installatie van
+  de conversie-modules).
+
 ## 5. Statusoverzicht oplevering (17 sep 2026)
 
 | Cluster | Module | Bijzonderheden |

@@ -1,11 +1,12 @@
-# Veldmapping Conneo: x_studio → d1 (Lunado, Odoo 19)
+# Veldmapping Conneo: x_studio → d1 (Lunado, Odoo 20)
 
 | | |
 |---|---|
 | Doel | Omschakeling van de Conneo-koppeling (json2 RPC) van oude Studio-veldnamen naar de nieuwe d1_-velden |
 | Aanleiding | Studio-maatwerk is vervangen door beheerde d1_-modules; op productie bestaan de x_studio-velden niet meer |
 | Overgang | Op de test-staging is `d1_studio_compat` geïnstalleerd: daar werken de oude namen tijdelijk als alias. **Productie krijgt deze compat-laag niet** — de koppeling wordt pas op productie toegelaten als ze volledig op d1_-namen draait |
-| Bron | `d1_studio_compat` v19.0.1.0.1 (elke alias hieronder = een veld dat de koppeling vandaag gebruikt) |
+| Bron | `d1_studio_compat` v20.0.1.0.2 (elke alias hieronder = een veld dat de koppeling vandaag gebruikt) |
+| Odoo 20 | De JSON-2 API (`POST /json/2/<model>/<method>`) is ongewijzigd; de API-key moet in Odoo 20 de scope **RPC** hebben. XML-RPC/JSON-RPC zijn deprecated (verdwijnen in Odoo 22). |
 | Contact | dooIT B.V. — bertjan@dooit.nl |
 
 ## product.template (ook bereikbaar via product.product)
@@ -31,10 +32,10 @@
 |---|---|---|---|---|
 | `x_studio_dropshipment` | `d1_dropshipment` | Boolean | ja | |
 | `x_studio_verzekerd_bedrag` | `d1_insured_amount` | Float | ja | |
-| `x_studio_incoterm_id` | `d1_incoterm_id` | Many2one → account.incoterms | ja | |
+| `x_studio_incoterm_id` | `purchase_incoterm_id` | Many2one → account.incoterms | ja | **Odoo 20:** standaardveld *Vendor Incoterm* (het d1-veld is vervallen) |
 | `x_studio_type_levering` | `d1_delivery_picking_type_id` | Many2one → stock.picking.type | ja | |
 | `x_studio_handling` | `d1_handling_id` | Many2one → d1.handling | ja | **Let op:** nieuwe record-ids — de oude x_handling-ids zijn niet geldig; records zijn gemigreerd naar het model `d1.handling` |
-| `x_studio_coc` | `company_registry` | Char | ja | Standaard Odoo-veld (KvK-nummer) |
+| `x_studio_coc` | `additional_identifiers` | JSON | ja | **Odoo 20:** `company_registry` bestaat niet meer; KvK-nummer = sleutel `NL_KVK` (8 cijfers, gevalideerd), anders `OTHER`. Voorbeeld: `{"NL_KVK": "12345678"}`. De alias `x_studio_coc` blijft als Char werken. |
 | `x_studio_rel_type` | `d1_rel_type` | Selection | ja | **Waarden gewijzigd:** `Prospect` → `prospect`, `Klant` → `customer` |
 | `x_studio_kredietverzekering` | `d1_credit_insurance` | Selection | ja | **Waarden gewijzigd:** `Verzekerd, eigen beoordeling` → `insured_own`; `Verzekerd, beoordeling verzekeraar` → `insured_insurer`; `Niet verzekerd` → `not_insured` |
 
@@ -68,4 +69,4 @@
 3. **Gebruikt de koppeling een x_studio-veld dat hier níet in staat?** Meld het bij dooIT — dat veld is bewust vervallen of over het hoofd gezien.
 4. **Deadline:** in overleg; de koppeling wordt op productie geactiveerd zodra deze omschakeling gereed en getest is. Daarna wordt de compat-laag overal verwijderd.
 
-*dooIT B.V. — 25 september 2026*
+*dooIT B.V. — 25 september 2026, bijgewerkt voor Odoo 20 op 18 december 2026*
