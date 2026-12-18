@@ -1,7 +1,7 @@
 {
     "name": "MRP Sawing",
     "summary": "Sawing quantities, lengths, frames and production time on sales, manufacturing and stock (replaces Studio customizations)",
-    "version": "19.0.1.0.7",
+    "version": "20.0.1.0.7",
     "category": "Manufacturing",
     "author": "dooIT B.V.",
     "website": "https://dooit.nl",
@@ -18,10 +18,15 @@
     "installable": True,
     "application": False,
     "description": """
-        MRP Sawing 19.0.1.0.7
+        MRP Sawing 20.0.1.0.7
         =====================
         Cluster C6 van de Studio-conversie (zie docs/studio_conversie_plan.md).
 
+        * 20.0: converted to Odoo 20 — product form anchor view renamed
+          (stock.view_template_property_form ->
+          stock.product_template_form_view_stock); work order duration
+          fields, MRP/picking view anchors and hooks verified unchanged;
+          no functional changes
         * v1.0.7: veld 'Framecalculator' verplaatst van het tabblad Voorraad
           naar het tabblad Transport, zodat het ook op diensten zichtbaar is;
           post_init_hook slaat de automation-opschoning over als
