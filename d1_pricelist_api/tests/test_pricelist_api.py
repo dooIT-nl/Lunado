@@ -10,6 +10,12 @@ class TestD1PricelistApi(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # Odoo 20: zonder de functie 'Prijslijsten' krijgt een partner geen
+        # prijslijst meer toegewezen (product.pricelist
+        # _get_partner_pricelist_multi); de API vereist die functie dus.
+        cls.env["res.config.settings"].create(
+            {"group_product_pricelist": True}
+        ).execute()
         cls.pricelist = cls.env["product.pricelist"].create({
             "name": "d1 Test Pricelist",
         })
@@ -27,8 +33,8 @@ class TestD1PricelistApi(TransactionCase):
             "applied_on": "1_product",
             "product_tmpl_id": cls.product.product_tmpl_id.id,
             "min_quantity": 10,
-            "compute_price": "percentage",
-            "percent_price": 10.0,
+            "compute_price": "discount",
+            "price_discount": 10.0,
         })
 
     def test_price_single_quantity(self):
