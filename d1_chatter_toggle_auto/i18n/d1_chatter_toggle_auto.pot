@@ -1,0 +1,61 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* d1_chatter_toggle_auto
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 10:59+0000\n"
+"PO-Revision-Date: 2026-12-18 10:59+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: d1_chatter_toggle_auto
+#: model:ir.module.module,description:base.module_d1_chatter_toggle_auto
+msgid ""
+"\n"
+"Chatter Toggle 20.0.1.1.0\n"
+"=========================\n"
+"* 20.0 (v1.1.0): rewritten for Odoo 20 as an OWL patch instead of\n"
+"  DOM manipulation. The toggle is a 'Hide chatter' / 'Show chatter'\n"
+"  item in the form view's gear (actions) menu; the hidden state\n"
+"  is applied through the mail form renderer's layout logic\n"
+"  (mailLayout), so the form simply takes the full width. The\n"
+"  preference is still stored per model in the browser\n"
+"  (localStorage key chatter_hidden_<model>, unchanged), so\n"
+"  existing preferences keep working. Manifest brought up to the\n"
+"  dooIT guidelines (summary, category, author, changelog); the\n"
+"  module now depends on mail (it patches the mail chatter layout).\n"
+"  Verified by a browser tour test.\n"
+"* v1.0: initial release — floating toggle button injected in the\n"
+"  control panel with a MutationObserver and CSS to hide the chatter.\n"
+msgstr ""
+
+#. module: d1_chatter_toggle_auto
+#: model:ir.module.module,shortdesc:base.module_d1_chatter_toggle_auto
+msgid "Chatter Toggle"
+msgstr ""
+
+#. module: d1_chatter_toggle_auto
+#. odoo-javascript
+#: code:addons/d1_chatter_toggle_auto/static/src/js/chatter_toggle_cog_item.js:0
+msgid "Hide chatter"
+msgstr ""
+
+#. module: d1_chatter_toggle_auto
+#: model:ir.module.module,summary:base.module_d1_chatter_toggle_auto
+msgid ""
+"Hide or show the chatter per model from the form view's gear menu "
+"(preference remembered per browser)"
+msgstr ""
+
+#. module: d1_chatter_toggle_auto
+#. odoo-javascript
+#: code:addons/d1_chatter_toggle_auto/static/src/js/chatter_toggle_cog_item.js:0
+msgid "Show chatter"
+msgstr ""

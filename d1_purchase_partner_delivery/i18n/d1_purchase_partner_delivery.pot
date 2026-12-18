@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0+e\n"
+"Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-17 10:19+0000\n"
-"PO-Revision-Date: 2026-09-17 10:19+0000\n"
+"POT-Creation-Date: 2026-12-18 10:48+0000\n"
+"PO-Revision-Date: 2026-12-18 10:48+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,31 +16,53 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: d1_purchase_partner_delivery
-#: model:ir.model,name:d1_purchase_partner_delivery.model_res_partner
-msgid "Contact"
+#: model:ir.module.module,description:base.module_d1_purchase_partner_delivery
+msgid ""
+"\n"
+"Purchase Partner Delivery Defaults 20.0.1.1.0\n"
+"=============================================\n"
+"Cluster C3 van de Studio-conversie (zie docs/studio_conversie_plan.md).\n"
+"\n"
+"* 20.0 (v1.1.0): converted to Odoo 20 — the vendor incoterm is now the\n"
+"  standard field purchase_incoterm_id (Odoo 20 'Default Incoterm per\n"
+"  vendor'); d1_incoterm_id is removed (pre-migration moves the values,\n"
+"  the hook maps x_studio_incoterm_id to the standard field). Only the\n"
+"  delivery operation type default remains custom. Behaviour change:\n"
+"  an empty vendor incoterm no longer clears the order incoterm and\n"
+"  the Dropship exclusion no longer applies to the incoterm.\n"
+"* v1.0.2: post_init_hook skips automation cleanup when base_automation\n"
+"  is not installed (fix: build failed on a fresh database)\n"
+"* v1.0.1: optionele partnerlijst-kolom Type levering (view-pariteit)\n"
+"* v1.0: initiele versie — vervangt de Studio-automation 'Vul Leveren\n"
+"  aan en Leverconditie'. Velden hernoemd:\n"
+"  x_studio_type_levering -> d1_delivery_picking_type_id,\n"
+"  x_studio_incoterm_id -> d1_incoterm_id.\n"
+"  De hardcoded uitsluiting van operatietype id 10 (Dropship) is\n"
+"  vervangen door een configureerbaar vinkje op het operatietype\n"
+"  ('Geen leverdefaults van leverancier'); de migratie zet dit vinkje\n"
+"  automatisch op het Dropship-type. Datamigratie en Studio-opschoning\n"
+"  via post_init_hook.\n"
 msgstr ""
 
 #. module: d1_purchase_partner_delivery
-#: model:ir.model.fields,help:d1_purchase_partner_delivery.field_res_partner__d1_incoterm_id
-#: model:ir.model.fields,help:d1_purchase_partner_delivery.field_res_users__d1_incoterm_id
-msgid ""
-"Default incoterm for purchase orders of this vendor; applied together with "
-"the delivery operation type."
+#: model:ir.model,name:d1_purchase_partner_delivery.model_res_partner
+msgid "Contact"
 msgstr ""
 
 #. module: d1_purchase_partner_delivery
 #: model:ir.model.fields,help:d1_purchase_partner_delivery.field_res_partner__d1_delivery_picking_type_id
 #: model:ir.model.fields,help:d1_purchase_partner_delivery.field_res_users__d1_delivery_picking_type_id
 msgid ""
-"Default operation type (Deliver To) for purchase orders of this vendor. "
-"Applied together with the incoterm below, unless the order's operation type "
-"is excluded (e.g. Dropship)."
+"Default operation type (Deliver To) for purchase orders of this vendor, "
+"unless the order's operation type is excluded (e.g. Dropship). The default "
+"incoterm is the standard field 'Vendor Incoterm' on the Purchase tab."
 msgstr ""
 
 #. module: d1_purchase_partner_delivery
-#: model:ir.model.fields,field_description:d1_purchase_partner_delivery.field_res_partner__d1_incoterm_id
-#: model:ir.model.fields,field_description:d1_purchase_partner_delivery.field_res_users__d1_incoterm_id
-msgid "Delivery Incoterm"
+#: model:ir.module.module,summary:base.module_d1_purchase_partner_delivery
+msgid ""
+"Default operation type from the vendor on purchase orders (replaces Studio "
+"automation; the vendor incoterm is standard since Odoo 20)"
 msgstr ""
 
 #. module: d1_purchase_partner_delivery
@@ -79,8 +101,14 @@ msgid "Purchase Order"
 msgstr ""
 
 #. module: d1_purchase_partner_delivery
+#: model:ir.module.module,shortdesc:base.module_d1_purchase_partner_delivery
+msgid "Purchase Partner Delivery Defaults"
+msgstr ""
+
+#. module: d1_purchase_partner_delivery
 #: model:ir.model.fields,help:d1_purchase_partner_delivery.field_stock_picking_type__d1_no_partner_delivery_default
 msgid ""
 "When a purchase order uses this operation type, the vendor's delivery "
-"operation type and incoterm are NOT applied (e.g. for Dropship orders)."
+"operation type is NOT applied (e.g. for Dropship orders). The standard "
+"vendor incoterm is still applied by Odoo."
 msgstr ""

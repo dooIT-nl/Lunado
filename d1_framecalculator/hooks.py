@@ -47,13 +47,13 @@ def _take_over_configuration(env, actions):
         code = action.code or ""
         url_match = re.search(r'https://[^"\s?]+', code)
         key_match = re.search(r'apikey=([^&"\s{]+)', code)
-        if url_match and not params.get_param(PARAM_URL):
-            params.set_param(PARAM_URL, url_match.group(0))
+        if url_match and not params.get_str(PARAM_URL):
+            params.set_str(PARAM_URL, url_match.group(0))
             _logger.info("%s: took over framecalculator URL from server "
                          "action '%s'", MODULE, action.name)
-        if key_match and not params.get_param(PARAM_KEY):
+        if key_match and not params.get_str(PARAM_KEY):
             # de key stond URL-encoded in de f-string; opslaan als platte key
-            params.set_param(PARAM_KEY, unquote(key_match.group(1)))
+            params.set_str(PARAM_KEY, unquote(key_match.group(1)))
             _logger.info("%s: took over framecalculator API key from server "
                          "action '%s'", MODULE, action.name)
 

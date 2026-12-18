@@ -52,6 +52,10 @@ class TestD1MrpSawing(TransactionCase):
     def test_02_saw_values_required_for_manufacture_route(self):
         """Zaagcap/zaagtijd > 0 verplicht bij de productie-route."""
         route = self.env.ref("mrp.route_warehouse0_manufacture")
+        # Odoo 20 dwingt het domein van route_ids af bij het koppelen
+        # (product_selectable); op een verse database staat die vlag nog
+        # uit op de productie-route, in de klantconfiguratie staat hij aan.
+        route.product_selectable = True
         with self.assertRaises(ValidationError):
             self.env["product.product"].create(
                 {
@@ -133,7 +137,6 @@ class TestD1MrpSawing(TransactionCase):
                 "name": "D1 Zagen",
                 "production_id": production.id,
                 "workcenter_id": workcenter.id,
-                "product_uom_id": self.saw_product.uom_id.id,
             }
         )
         self.assertEqual(workorder.duration_expected, 6.0)

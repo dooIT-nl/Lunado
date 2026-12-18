@@ -2,7 +2,7 @@
 
 ## Doel
 
-Odoo 19 stelt de interne prijslijstberekening (`_get_products_price` e.d. op
+Odoo 19+ stelt de interne prijslijstberekening (`_get_products_price` e.d. op
 `product.pricelist`) niet beschikbaar via de externe API: alle
 berekeningsmethodes zijn private (underscore-prefix) en geven een
 403 FORBIDDEN via de JSON-2 API. Deze module voegt één publieke
@@ -14,6 +14,11 @@ zoals een webshop.
 - **Retour:** JSON-object met o.a. `price` (excl. btw), `pricelist_id`,
   `pricelist_name`, `currency` en `default_code` (interne referentie, ter
   verificatie van de gevonden productvariant).
+
+**Vereiste (Odoo 20):** de functie *Prijslijsten* (Verkoop > Instellingen >
+Prijzen) moet aanstaan; zonder die functie kent Odoo 20 geen prijslijst aan
+klanten toe en antwoordt de API met *No pricelist found*. De API-key van de
+aanroeper heeft in Odoo 20 de scope **RPC** nodig.
 
 De prijslijst wordt server-side bepaald via de klant
 (`res.partner.property_product_pricelist`); de aanroeper hoeft geen

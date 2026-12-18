@@ -18,18 +18,18 @@ class TestD1Framecalculator(TransactionCase):
 
     def test_01_not_configured_raises(self):
         """Zonder configuratie geeft de knop een duidelijke melding."""
-        self.params.set_param("d1_framecalculator.url", "")
-        self.params.set_param("d1_framecalculator.api_key", "")
+        self.params.set_str("d1_framecalculator.url", "")
+        self.params.set_str("d1_framecalculator.api_key", "")
         with self.assertRaises(UserError):
             self.order.action_d1_open_framecalculator()
 
     def test_02_url_built_with_encoded_key(self):
         """URL bevat orderid/customerid en de key wordt URL-encoded."""
-        self.params.set_param(
+        self.params.set_str(
             "d1_framecalculator.url", "https://calc.example.com/"
         )
         # platte key met tekens die encoding vereisen (+, =)
-        self.params.set_param("d1_framecalculator.api_key", "abc+def=")
+        self.params.set_str("d1_framecalculator.api_key", "abc+def=")
         action = self.order.action_d1_open_framecalculator()
         self.assertEqual(action["type"], "ir.actions.act_url")
         self.assertEqual(action["target"], "self")
@@ -42,10 +42,10 @@ class TestD1Framecalculator(TransactionCase):
     def test_04_language_param_from_user_lang(self):
         """De taal van de gebruiker gaat als ISO-639-code mee in de URL
         (nl_NL -> nl, de_DE -> de); robuust voor toekomstige talen."""
-        self.params.set_param(
+        self.params.set_str(
             "d1_framecalculator.url", "https://calc.example.com/"
         )
-        self.params.set_param("d1_framecalculator.api_key", "sleutel")
+        self.params.set_str("d1_framecalculator.api_key", "sleutel")
         for odoo_lang, expected in (
             ("nl_NL", "language=nl"),
             ("de_DE", "language=de"),
@@ -66,9 +66,9 @@ class TestD1Framecalculator(TransactionCase):
         )
         settings.execute()
         self.assertEqual(
-            self.params.get_param("d1_framecalculator.url"),
+            self.params.get_str("d1_framecalculator.url"),
             "https://calc.example.com",
         )
         self.assertEqual(
-            self.params.get_param("d1_framecalculator.api_key"), "sleutel123"
+            self.params.get_str("d1_framecalculator.api_key"), "sleutel123"
         )

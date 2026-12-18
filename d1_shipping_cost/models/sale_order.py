@@ -212,20 +212,14 @@ class SaleOrder(models.Model):
         return result
 
     def _d1_get_param_float(self, key, default=0.0):
-        """Read a float from ir.config_parameter."""
-        val = self.env["ir.config_parameter"].sudo().get_param(key, default)
-        try:
-            return float(val)
-        except (ValueError, TypeError):
-            return default
+        """Read a float from ir.config_parameter (Odoo 20 typed API; an
+        invalid stored value is logged by Odoo and falls back to default)."""
+        return self.env["ir.config_parameter"].sudo().get_float(key, default)
 
     def _d1_get_param_int(self, key, default=0):
-        """Read an int from ir.config_parameter."""
-        val = self.env["ir.config_parameter"].sudo().get_param(key, default)
-        try:
-            return int(float(val))
-        except (ValueError, TypeError):
-            return default
+        """Read an int from ir.config_parameter; tolerant for values stored
+        as floats (e.g. '20.0')."""
+        return int(self._d1_get_param_float(key, default))
 
     def _d1_get_shipping_partner(self):
         """Return the partner used for address matching (shipping or fallback)."""

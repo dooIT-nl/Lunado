@@ -11,7 +11,8 @@ class D1ProductPricelist(models.Model):
 
     @api.model
     def d1_api_get_customer_price(self, partner_id, product_id, quantity=1.0):
-        """Publieke API-methode voor de Odoo 19 JSON-2 API.
+        """Publieke API-methode voor de Odoo JSON-2 API (Odoo 19+; in Odoo 20
+        geleverd door de standaardmodule ``rpc``, API-key met scope RPC).
 
         Berekent de netto verkoopprijs (excl. btw) van een product voor een
         specifieke klant, volgens de prijslijst die aan die klant is gekoppeld

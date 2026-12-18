@@ -2,8 +2,9 @@
 
 Naast het bekende patroon (datakopie, automation-/veldopschoning) doet dit
 sluitstuk-cluster de laatste veeg:
-* KvK-nummer (x_studio_coc) migreert naar het standaardveld
-  company_registry (besluit 17-09-2026);
+* KvK-nummer (x_studio_coc) migreert naar de standaard-identifiers
+  (Odoo 20: additional_identifiers['NL_KVK'], terugval 'OTHER'; op Odoo 19
+  nog company_registry — besluit 17-09-2026);
 * de Studio-automation 'Verkoop: Voeg Handling toe', het Handling-menu en
   de handmatige Handling-modellen (x_handling, x_handling_line_b0f2a)
   worden verwijderd (functioneel vervangen door d1_handling_cost);
@@ -28,8 +29,8 @@ COLUMN_COPIES = [
      "x_studio_kostprijs_calc"),
     ("sale_order", "x_studio_url_pakbon", "d1_delivery_note_url",
      "x_studio_url_pakbon"),
-    # KvK-nummer naar het standaardveld; bestaande waarden niet overschrijven
-    ("res_partner", "x_studio_coc", "company_registry", "x_studio_coc"),
+    # KvK-nummer: zie _migrate_coc_to_identifiers (Odoo 20 kent geen
+    # company_registry meer)
 ]
 
 REPLACED_AUTOMATIONS = [
@@ -83,8 +84,78 @@ def _copy_columns(env):
                      MODULE, table, src, dest, env.cr.rowcount)
 
 
+def _migrate_coc_to_identifiers(env):
+    """Migreer het KvK-nummer (x_studio_coc) naar de standaard-identifiers.
+
+    Odoo 20 heeft het veld company_registry vervangen door het JSON-veld
+    additional_identifiers met een sleutel per identificatietype. Een
+    geldig KvK-nummer (8 cijfers) gaat naar ``NL_KVK``; andere waarden
+    (bv. buitenlandse registratienummers) naar de generieke sleutel
+    ``OTHER`` ('Company ID'). Bestaande identifiers worden niet
+    overschreven. Op een Odoo 19-database (kolom company_registry nog
+    aanwezig) blijft de oorspronkelijke kolomkopie gelden.
+    """
+    cr = env.cr
+    if not _column_exists(cr, "res_partner", "x_studio_coc"):
+        _logger.info("%s: res_partner.x_studio_coc not present, skipping",
+                     MODULE)
+        return
+    if _column_exists(cr, "res_partner", "company_registry"):
+        # Odoo 19: standaardveld company_registry (besluit 17-09-2026)
+        cr.execute(
+            "UPDATE res_partner SET company_registry = x_studio_coc "
+            "WHERE x_studio_coc IS NOT NULL AND (company_registry IS NULL "
+            "OR company_registry = '')"
+        )
+        _logger.info("%s: copied res_partner.x_studio_coc -> "
+                     "company_registry (%s rows)", MODULE, cr.rowcount)
+        return
+    if "additional_identifiers" not in env["res.partner"]._fields:
+        _logger.warning("%s: neither company_registry nor "
+                        "additional_identifiers available; KvK numbers "
+                        "(x_studio_coc) were not migrated", MODULE)
+        return
+    cr.execute(
+        "SELECT id, x_studio_coc FROM res_partner "
+        "WHERE x_studio_coc IS NOT NULL AND btrim(x_studio_coc) <> ''"
+    )
+    Partner = env["res.partner"]
+    migrated, skipped, failed = 0, 0, 0
+    for partner_id, coc in cr.fetchall():
+        partner = Partner.browse(partner_id)
+        identifiers = dict(partner.additional_identifiers or {})
+        if identifiers.get("NL_KVK") or identifiers.get("OTHER"):
+            skipped += 1
+            continue
+        value = coc.strip()
+        key = (
+            "NL_KVK"
+            if Partner._validate_identifier("NL_KVK", value)["valid"]
+            else "OTHER"
+        )
+        identifiers[key] = value
+        try:
+            with cr.savepoint():
+                partner.write({"additional_identifiers": identifiers})
+            migrated += 1
+        except Exception as exc:
+            failed += 1
+            _logger.warning(
+                "%s: could not migrate KvK %r of partner %s (%s)",
+                MODULE, value, partner_id, exc)
+    _logger.info(
+        "%s: migrated %s KvK number(s) to additional_identifiers "
+        "(%s already set, %s failed)", MODULE, migrated, skipped, failed)
+
+
 def _remove_replaced_automations(env):
     """Verwijder de vervangen Studio-automations inclusief server-acties."""
+    if "base.automation" not in env:
+        # base_automation is niet geinstalleerd (verse database zonder
+        # Studio): er valt niets op te ruimen.
+        _logger.info("%s: base.automation not available, skipping "
+                     "automation cleanup", MODULE)
+        return
     for model_name, name in REPLACED_AUTOMATIONS:
         autos = env["base.automation"].search(
             [
@@ -251,7 +322,7 @@ def _remove_stale_studio_field_rows(env):
                     MODULE, child, field_name, exc)
     if removed:
         env["ir.model.fields"].invalidate_model()
-        env.registry.clear_cache()
+        env.transaction.invalidate_ormcache()
         _logger.info("%s: removed %s stale x_studio field row(s): %s",
                      MODULE, len(removed), ", ".join(removed))
 
@@ -389,6 +460,7 @@ def _deactivate_remaining_studio_views(env):
 def post_init_hook(env):
     """Migreer Studio-data en voer de eindschoonmaak van de conversie uit."""
     _copy_columns(env)
+    _migrate_coc_to_identifiers(env)
     _remove_replaced_automations(env)
     _remove_replaced_fields(env)
     _remove_stale_studio_field_rows(env)

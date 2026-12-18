@@ -1,7 +1,7 @@
 {
     "name": "Framecalculator",
     "summary": "Open the external frame calculator from the sale order, with configurable URL and API key (replaces a manual server action)",
-    "version": "19.0.1.0.3",
+    "version": "20.0.1.0.3",
     "category": "Sales",
     "author": "dooIT B.V.",
     "website": "https://dooit.nl",
@@ -15,8 +15,11 @@
     "installable": True,
     "application": False,
     "description": """
-        Framecalculator 19.0.1.0.3
+        Framecalculator 20.0.1.0.3
         ==========================
+        * 20.0: converted to Odoo 20 — ir.config_parameter get_param/
+          set_param replaced by the typed get_str/set_str API (model, hook
+          and tests); no functional changes
         * v1.0.3: sneltoets Alt+L op de knop 'Framecalculator' (data-hotkey)
         * v1.0.2: taal van de ingelogde gebruiker als &language=-parameter
           in de URL (nl_NL -> nl, en_US -> en, de_DE -> de; eerste twee

@@ -1,7 +1,7 @@
 {
     "name": "Sale Commitment Date from Order Lines",
     "summary": "Compute the sale order delivery date from stock, incoming receipts and customer lead time",
-    "version": "19.0.1.3.1",
+    "version": "20.0.1.3.1",
     "category": "Sales",
     "author": "dooIT B.V.",
     "website": "https://dooit.nl",
@@ -15,8 +15,12 @@
     "installable": True,
     "application": False,
     "description": """
-        Sale Commitment Date from Order Lines 19.0.1.2.0
+        Sale Commitment Date from Order Lines 20.0.1.3.1
         ================================================
+        * 20.0: converted to Odoo 20 — ir.config_parameter get_param
+          replaced by the typed get_bool/get_float API; BoM line unit field
+          renamed (product_uom_id -> uom_id) in the kit/manufacture
+          explosion; no functional changes
         * v1.3.1: cutoff-tijd als optionele lijstkolom met tijdnotatie
           (bevinding CIS20260925); migratie deactiveert de via Studio
           toegevoegde kolom zonder widget

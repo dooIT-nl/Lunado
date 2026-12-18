@@ -60,3 +60,16 @@ class TestD1StudioCompat(TransactionCase):
         self.assertEqual(line.d1_qty, 5.0)
         # qty x lengte-logica (d1_shipping_cost) draait op de nieuwe velden
         self.assertAlmostEqual(line.product_uom_qty, 10.0)
+
+    def test_04_coc_alias_identifiers(self):
+        """x_studio_coc leest/schrijft het KvK-nummer in
+        additional_identifiers (Odoo 20: NL_KVK, anders OTHER)."""
+        partner = self.env["res.partner"].create(
+            {"name": "Compat KvK", "x_studio_coc": "12345678"}
+        )
+        self.assertEqual(partner.additional_identifiers.get("NL_KVK"), "12345678")
+        self.assertEqual(partner.x_studio_coc, "12345678")
+        partner.x_studio_coc = "HRB 999"
+        self.assertEqual(partner.additional_identifiers.get("OTHER"), "HRB 999")
+        self.assertFalse(partner.additional_identifiers.get("NL_KVK"))
+

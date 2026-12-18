@@ -33,8 +33,10 @@ class ResPartner(models.Model):
     x_studio_verzekerd_bedrag = fields.Float(
         related="d1_insured_amount", readonly=False,
         string="Insured Amount (compat)")
+    # Odoo 20: de leveranciers-incoterm is het standaardveld
+    # purchase_incoterm_id (d1_incoterm_id is vervallen)
     x_studio_incoterm_id = fields.Many2one(
-        related="d1_incoterm_id", readonly=False,
+        related="purchase_incoterm_id", readonly=False,
         string="Incoterm (compat)")
     x_studio_type_levering = fields.Many2one(
         related="d1_delivery_picking_type_id", readonly=False,
@@ -42,8 +44,13 @@ class ResPartner(models.Model):
     x_studio_handling = fields.Many2one(
         related="d1_handling_id", readonly=False,
         string="Handling (compat)")
+    # Odoo 20: company_registry bestaat niet meer; het KvK-nummer staat in
+    # additional_identifiers (NL_KVK, terugval OTHER)
     x_studio_coc = fields.Char(
-        related="company_registry", readonly=False, string="CoC (compat)")
+        compute="_compute_x_studio_coc",
+        inverse="_inverse_x_studio_coc",
+        string="CoC (compat)",
+        help="Compat-alias voor het KvK-nummer in additional_identifiers.")
     x_studio_rel_type = fields.Char(
         compute="_compute_x_studio_rel_type",
         inverse="_inverse_x_studio_rel_type",
@@ -54,6 +61,32 @@ class ResPartner(models.Model):
         inverse="_inverse_x_studio_kredietverzekering",
         string="Credit Insurance (compat)",
         help="Compat-alias met de oude Nederlandse Studio-waarden.")
+
+    @api.depends("additional_identifiers")
+    def _compute_x_studio_coc(self):
+        """Geef het KvK-nummer (NL_KVK, anders OTHER) uit de identifiers."""
+        for partner in self:
+            identifiers = partner.additional_identifiers or {}
+            partner.x_studio_coc = (
+                identifiers.get("NL_KVK") or identifiers.get("OTHER") or False
+            )
+
+    def _inverse_x_studio_coc(self):
+        """Schrijf het KvK-nummer naar NL_KVK (geldig 8-cijferig nummer) of
+        naar de generieke sleutel OTHER; leeg verwijdert beide."""
+        for partner in self:
+            identifiers = dict(partner.additional_identifiers or {})
+            identifiers.pop("NL_KVK", None)
+            identifiers.pop("OTHER", None)
+            value = (partner.x_studio_coc or "").strip()
+            if value:
+                key = (
+                    "NL_KVK"
+                    if partner._validate_identifier("NL_KVK", value)["valid"]
+                    else "OTHER"
+                )
+                identifiers[key] = value
+            partner.additional_identifiers = identifiers
 
     @api.depends("d1_rel_type")
     def _compute_x_studio_rel_type(self):

@@ -35,13 +35,13 @@ class TestTransportCost(TransactionCase):
 
         # Set config parameters
         ICP = cls.env["ir.config_parameter"].sudo()
-        ICP.set_param("d1_shipping.bundle_width_cm", "15")
-        ICP.set_param("d1_shipping.bundle_height_cm", "15")
-        ICP.set_param("d1_shipping.bundle_max_weight_kg", "20")
-        ICP.set_param("d1_shipping.box_max_weight_kg", "20")
-        ICP.set_param("d1_shipping.tk1_max_bundels", "20")
-        ICP.set_param("d1_shipping.tk2_max_gewicht_kg", "200")
-        ICP.set_param("d1_shipping.tk3_max_gewicht_kg", "200")
+        ICP.set_str("d1_shipping.bundle_width_cm", "15")
+        ICP.set_str("d1_shipping.bundle_height_cm", "15")
+        ICP.set_str("d1_shipping.bundle_max_weight_kg", "20")
+        ICP.set_str("d1_shipping.box_max_weight_kg", "20")
+        ICP.set_str("d1_shipping.tk1_max_bundels", "20")
+        ICP.set_str("d1_shipping.tk2_max_gewicht_kg", "200")
+        ICP.set_str("d1_shipping.tk3_max_gewicht_kg", "200")
 
         # Partner with NL address; vaste leveringswijze expliciet leeg —
         # demodata zet via ir.default anders 'Local Delivery' op elke

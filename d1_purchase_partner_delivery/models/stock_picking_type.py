@@ -11,6 +11,6 @@ class StockPickingType(models.Model):
     d1_no_partner_delivery_default = fields.Boolean(
         string="No Partner Delivery Defaults",
         help="When a purchase order uses this operation type, the vendor's "
-        "delivery operation type and incoterm are NOT applied (e.g. for "
-        "Dropship orders).",
+        "delivery operation type is NOT applied (e.g. for Dropship orders). "
+        "The standard vendor incoterm is still applied by Odoo.",
     )
