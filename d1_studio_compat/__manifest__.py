@@ -1,7 +1,7 @@
 {
     "name": "Studio Field Compatibility (deprecated)",
     "summary": "Temporary aliases exposing the old x_studio_* field names to external integrations; uninstall once the integration uses the d1_ names",
-    "version": "19.0.1.0.1",
+    "version": "20.0.1.0.2",
     "category": "Technical",
     "author": "dooIT B.V.",
     "website": "https://dooit.nl",
@@ -18,11 +18,14 @@
     "installable": True,
     "application": False,
     "description": """
-        Studio Field Compatibility 19.0.1.0.0
+        Studio Field Compatibility 20.0.1.0.2
         =====================================
         TIJDELIJKE overgangsmodule bij de Studio-conversie
         (zie docs/studio_conversie_plan.md).
 
+        * 20.0 (v1.0.2): converted to Odoo 20; alias x_studio_incoterm_id now
+          maps to the standard vendor incoterm purchase_incoterm_id
+          (d1_incoterm_id was dropped in d1_purchase_partner_delivery 1.1.0)
         * v1.0.1: alias x_studio_artikelcode_gezaagd volgt de hernoeming naar
           d1_raw_product_id (CIS20260922)
         * v1.0: alias-velden met de oude x_studio_*-namen, gedelegeerd naar
