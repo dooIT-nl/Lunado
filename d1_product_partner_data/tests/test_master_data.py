@@ -238,3 +238,28 @@ class TestD1ProductPartnerData(TransactionCase):
             self.assertFalse(
                 self.env.cr.fetchone(), "tabel %s moet verwijderd zijn" % table
             )
+
+    def test_08_coc_migrated_to_identifiers(self):
+        """KvK (x_studio_coc) gaat in Odoo 20 naar additional_identifiers:
+        geldig KvK-nummer -> NL_KVK, anders OTHER; bestaand blijft staan."""
+        from odoo.addons.d1_product_partner_data import hooks
+
+        self.env["ir.model.fields"].create(
+            {"model_id": self.env["ir.model"]._get("res.partner").id,
+             "name": "x_studio_coc", "field_description": "KvK",
+             "ttype": "char", "state": "manual"}
+        )
+        Partner = self.env["res.partner"]
+        nl = Partner.create({"name": "D1 KvK NL", "x_studio_coc": "12345678"})
+        other = Partner.create(
+            {"name": "D1 KvK DE", "x_studio_coc": "HRB 12345"}
+        )
+        kept = Partner.create(
+            {"name": "D1 KvK bestaand", "x_studio_coc": "87654321",
+             "additional_identifiers": {"NL_KVK": "11111111"}}
+        )
+        hooks._migrate_coc_to_identifiers(self.env)
+        self.assertEqual(nl.additional_identifiers.get("NL_KVK"), "12345678")
+        self.assertEqual(other.additional_identifiers.get("OTHER"), "HRB 12345")
+        self.assertEqual(kept.additional_identifiers.get("NL_KVK"), "11111111")
+

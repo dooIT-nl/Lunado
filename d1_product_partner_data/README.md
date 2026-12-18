@@ -19,9 +19,13 @@ Cluster **C7** — het **sluitstuk** van de Studio-conversie
   alleen zichtbaar als gevuld.
 
 ### KvK-nummer
-* `x_studio_coc` is **gemigreerd naar het standaardveld
-  `company_registry`** (besluit 17-09-2026); bestaande waarden in
-  `company_registry` worden niet overschreven. Er is geen apart d1-veld.
+* `x_studio_coc` wordt **gemigreerd naar de standaard-identifiers**
+  (besluit 17-09-2026: geen apart d1-veld). Odoo 20 kent geen
+  `company_registry` meer; het nummer gaat naar
+  `additional_identifiers['NL_KVK']` (geldig 8-cijferig KvK-nummer) of
+  `['OTHER']` ("Company ID", bv. buitenlandse registratienummers).
+  Bestaande identifiers worden niet overschreven. Op een Odoo 19-database
+  blijft de kopie naar `company_registry` gelden.
 
 ## Eindschoonmaak (post_init_hook)
 
