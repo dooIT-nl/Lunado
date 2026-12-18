@@ -8,7 +8,6 @@
         <field name="arch" type="xml">
             <xpath expr="//group[@name='purchase']" position="inside">
                 <field name="d1_delivery_picking_type_id"/>
-                <field name="d1_incoterm_id" options="{'no_create': True}"/>
             </xpath>
         </field>
     </record>

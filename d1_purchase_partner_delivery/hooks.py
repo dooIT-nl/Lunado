@@ -16,7 +16,8 @@ MODULE = "d1_purchase_partner_delivery"
 COLUMN_COPIES = [
     ("res_partner", "x_studio_type_levering", "d1_delivery_picking_type_id",
      "x_studio_type_levering"),
-    ("res_partner", "x_studio_incoterm_id", "d1_incoterm_id",
+    # Odoo 20: de leveranciers-incoterm is een standaardveld geworden
+    ("res_partner", "x_studio_incoterm_id", "purchase_incoterm_id",
      "x_studio_incoterm_id"),
 ]
 
@@ -42,7 +43,9 @@ def _column_exists(cr, table, column):
 
 
 def _copy_columns(env):
-    """Kopieer data van de x_studio-kolommen naar de nieuwe d1_-kolommen."""
+    """Kopieer data van de x_studio-kolommen naar de doelkolommen (d1_-veld
+    of, voor de incoterm, het Odoo 20-standaardveld); bestaande waarden
+    worden niet overschreven."""
     for table, src, dest, expr in COLUMN_COPIES:
         if not _column_exists(env.cr, table, src):
             _logger.info("%s: %s.%s not present, skipping", MODULE, table, src)

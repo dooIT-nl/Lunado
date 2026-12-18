@@ -29,15 +29,17 @@ class PurchaseOrder(models.Model):
         return res
 
     def _d1_apply_partner_delivery_defaults(self):
-        """Neem operatietype en incoterm van de leverancier over.
+        """Neem het leveroperatietype van de leverancier over.
 
         Overslaan wanneer:
         * de leverancier geen leveroperatietype heeft ingesteld, of
         * het huidige operatietype van de order is uitgesloten via het vinkje
           'Geen leverdefaults van leverancier' (bv. Dropship).
 
-        Conform de oorspronkelijke automation wordt de incoterm altijd mee
-        overgenomen (ook als die bij de leverancier leeg is).
+        De incoterm wordt sinds Odoo 20 door de standaard gezet
+        (purchase.order.incoterm_id is een compute op de leveranciers-
+        incoterm purchase_incoterm_id); alleen een gevulde incoterm wordt
+        overgenomen en de Dropship-uitsluiting geldt daar niet voor.
         """
         for order in self:
             partner = order.partner_id
@@ -48,4 +50,3 @@ class PurchaseOrder(models.Model):
             if order.state not in ("draft", "sent"):
                 continue
             order.picking_type_id = partner.d1_delivery_picking_type_id
-            order.incoterm_id = partner.d1_incoterm_id

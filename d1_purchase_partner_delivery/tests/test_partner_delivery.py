@@ -35,7 +35,7 @@ class TestD1PurchasePartnerDelivery(TransactionCase):
             {
                 "name": "D1 Leverancier",
                 "d1_delivery_picking_type_id": cls.other_type.id,
-                "d1_incoterm_id": cls.incoterm.id,
+                "purchase_incoterm_id": cls.incoterm.id,
             }
         )
         cls.vendor_plain = cls.env["res.partner"].create(
@@ -57,7 +57,8 @@ class TestD1PurchasePartnerDelivery(TransactionCase):
         )
 
     def test_01_defaults_applied_on_create(self):
-        """Leverdefaults van de leverancier komen mee bij aanmaken."""
+        """Leverdefaults van de leverancier komen mee bij aanmaken (de
+        incoterm via het Odoo 20-standaardveld purchase_incoterm_id)."""
         po = self._create_po(self.vendor)
         self.assertEqual(po.picking_type_id, self.other_type)
         self.assertEqual(po.incoterm_id, self.incoterm)
@@ -73,7 +74,9 @@ class TestD1PurchasePartnerDelivery(TransactionCase):
             self.vendor, picking_type_id=self.excluded_type.id
         )
         self.assertEqual(po.picking_type_id, self.excluded_type)
-        self.assertFalse(po.incoterm_id)
+        # Odoo 20: de incoterm komt uit de standaard-compute en volgt de
+        # Dropship-uitsluiting niet meer (bewust geaccepteerd verschil).
+        self.assertEqual(po.incoterm_id, self.incoterm)
 
     def test_04_partner_change_applies_defaults(self):
         """Wisselen van leverancier past de defaults opnieuw toe."""
