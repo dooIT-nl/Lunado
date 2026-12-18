@@ -12,7 +12,7 @@
                         string="Calculate transport costs"
                         type="object"
                         class="btn-secondary"
-                        icon="fa-truck"
+                        icon="local_shipping"
                         data-hotkey="b"/>
             </xpath>
 

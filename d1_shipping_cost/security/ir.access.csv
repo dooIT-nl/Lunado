@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_d1_shipping_class_user,d1.shipping.class user,d1.shipping.class,sales_team.group_sale_salesman,r,
+access_d1_shipping_class_manager,d1.shipping.class manager,d1.shipping.class,sales_team.group_sale_manager,crud,
+access_d1_shipping_length_bracket_user,d1.shipping.length.bracket user,d1.shipping.length.bracket,sales_team.group_sale_salesman,r,
+access_d1_shipping_length_bracket_manager,d1.shipping.length.bracket manager,d1.shipping.length.bracket,sales_team.group_sale_manager,crud,
+access_d1_shipping_zip_prefix_user,d1.shipping.zip.prefix user,d1.shipping.zip.prefix,sales_team.group_sale_salesman,r,
+access_d1_shipping_zip_prefix_manager,d1.shipping.zip.prefix manager,d1.shipping.zip.prefix,sales_team.group_sale_manager,crud,
+access_d1_shipping_rate_user,d1.shipping.rate user,d1.shipping.rate,sales_team.group_sale_salesman,r,
+access_d1_shipping_rate_manager,d1.shipping.rate manager,d1.shipping.rate,sales_team.group_sale_manager,crud,

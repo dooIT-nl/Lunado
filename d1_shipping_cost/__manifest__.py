@@ -1,14 +1,14 @@
 {
     "name": "Transport Costs",
     "summary": "Calculate transport costs for quotations and sales orders based on three transport classes (TK1/TK2/TK3)",
-    "version": "1.13",
+    "version": "20.0.1.13.0",
     "category": "Sales",
     "author": "dooIT B.V.",
     "website": "https://dooit.nl",
     "license": "LGPL-3",
     "depends": ["sale_management", "delivery", "product"],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "data/shipping_class_data.xml",
         "data/length_bracket_data.xml",
         "data/transport_rate_data.xml",
@@ -23,8 +23,9 @@
     "installable": True,
     "application": False,
     "description": """
-        Transport Costs 1.13
-        ====================
+        Transport Costs 20.0.1.13.0
+        ===========================
+        * 20.0: converted to Odoo 20 — version now carries the Odoo prefix (20.0.1.13.0); access rights moved to security/ir.access.csv; button icon fa-truck replaced by the Material Symbols icon local_shipping (Font Awesome was removed); ir.config_parameter get_param replaced by the typed get_float API (model and tests). No functional changes.
         * v1.13: groep 'Orderregel-berekening' op het Transport-tabblad heeft een technische naam gekregen, zodat andere modules er via XPath op kunnen aanhaken
         * v1.12: sneltoets Alt+B op de knop 'Bereken transportkosten' (data-hotkey)
         * v1.11: leveringswijze van de klant wordt bij het aanmaken van de offerte voorgevuld op de order (UI en API, stored precompute); de skip-route van v1.9 neemt de vaste leveringswijze nu ook echt over op de order; opzoeklogica geuniformeerd naar afleveradres met terugval op de commerciele partner (zoals de standaardwizard). Vervangt de kortstondige losse module d1_sale_partner_carrier. Opschoning: dood databestand data/product_data.xml verwijderd (stond nooit in de manifest; de code gebruikt het product van de carrier) en de transporttests gerepareerd die nog op dat product filterden — die waren op een verse database nooit groen.
