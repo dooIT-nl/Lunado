@@ -244,6 +244,10 @@ class TestD1ProductPartnerData(TransactionCase):
         geldig KvK-nummer -> NL_KVK, anders OTHER; bestaand blijft staan."""
         from odoo.addons.d1_product_partner_data import hooks
 
+        if "x_studio_coc" in self.env["res.partner"]._fields:
+            # d1_studio_compat bezet de naam met een alias; de Studio-kolom
+            # en de alias kunnen per ontwerp niet samen bestaan
+            self.skipTest("x_studio_coc is a d1_studio_compat alias here")
         self.env["ir.model.fields"].create(
             {"model_id": self.env["ir.model"]._get("res.partner").id,
              "name": "x_studio_coc", "field_description": "KvK",
