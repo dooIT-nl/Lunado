@@ -1,7 +1,7 @@
 {
     "name": "Sale Extra Service per Product Category",
     "summary": "Automatically add and sum an extra service line on sale orders based on the product category (replaces Studio automation)",
-    "version": "19.0.1.0.3",
+    "version": "20.0.1.0.3",
     "category": "Sales",
     "author": "dooIT B.V.",
     "website": "https://dooit.nl",
@@ -14,10 +14,13 @@
     "installable": True,
     "application": False,
     "description": """
-        Sale Extra Service per Product Category 19.0.1.0.3
+        Sale Extra Service per Product Category 20.0.1.0.3
         ==================================================
         Cluster C4 van de Studio-conversie (zie docs/studio_conversie_plan.md).
 
+        * 20.0: converted to Odoo 20 (no functional changes; order lines
+          without a product — new in Odoo 20 — are skipped by the existing
+          category check)
         * v1.0.3: post_init_hook slaat de automation-opschoning over als
           base_automation niet geinstalleerd is (fix: build faalde op een
           verse database zonder Studio)
