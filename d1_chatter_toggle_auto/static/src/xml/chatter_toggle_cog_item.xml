@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="d1_chatter_toggle_auto.CogItem">
+        <DropdownItem class="'o_menu_item d1_chatter_toggle_item'" onSelected.bind="this.onSelected">
+            <i class="oi oi-fw me-1" t-att-data-icon="this.isHidden ? 'forum' : 'speaker_notes_off'"/>
+            <t t-out="this.label"/>
+        </DropdownItem>
+    </t>
+
+</templates>
