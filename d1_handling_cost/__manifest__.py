@@ -1,7 +1,7 @@
 {
     "name": "Handling Cost",
     "summary": "Clean handling cost models replacing Studio x_handling, with automated order line sync",
-    "version": "19.0.1.0.2",
+    "version": "20.0.1.0.2",
     "category": "Sales",
     "author": "dooIT B.V.",
     "website": "https://dooit.nl",
@@ -10,7 +10,7 @@
         "sale_management",
     ],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/d1_handling_views.xml",
         "views/res_partner_views.xml",
     ],
@@ -18,8 +18,11 @@
     "application": False,
     "post_init_hook": "_post_init_migrate_handling",
     "description": """
-        Handling Cost 19.0.1.0.2
+        Handling Cost 20.0.1.0.2
         ========================
+        * 20.0: converted to Odoo 20 — access rights moved from
+          ir.model.access.csv to ir.access.csv (Odoo 20 access model);
+          no functional changes
         * v1.0.2: handling wordt nu ook toegepast bij het aanmaken van een
           order (create-override) en bij losse regelwijzigingen
           (create/write/unlink op de orderregel) — voorheen alleen bij een
