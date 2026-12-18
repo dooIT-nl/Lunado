@@ -93,6 +93,11 @@ t.o.v. de besluiten hierboven, afgedwongen door Odoo 20:
   producten het domein `product_selectable` af; controleer na de upgrade dat
   de route *Manufacture* product-selecteerbaar is (anders werkt de
   zaagcontrole van `d1_mrp_sawing` niet meer bij nieuwe koppelingen).
+* **Migratiemappen 19.0.\*/1.x verwijderd** (besluit 18-12-2026): bij de
+  upgrade draaien ze niet meer (versievergelijking) en productie heeft de
+  modules nooit gehad; een 19-database moet vóór de upgrade op de laatste
+  19-moduleversies staan. Nieuw is alleen
+  `d1_purchase_partner_delivery/migrations/20.0.1.1.0/`.
 * `d1_fix_studio_fields` blijft als lege shell in de repo totdat hij op
   productie is gedeïnstalleerd (direct na de upgrade, vóór de installatie van
   de conversie-modules).
